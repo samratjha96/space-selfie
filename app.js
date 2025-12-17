@@ -73,7 +73,7 @@ async function updateISSPosition() {
                 if (isCoordinates) {
                    // Calculate which ocean/region loosely based on coords if we want to be fancy
                    // For now, "Over the Ocean" is good, or "International Waters"
-                   locationEl.textContent = "OVER THE OCEAN";
+                   locationEl.textContent = "THE OCEAN";
                 } else {
                    // Shorten the address for the UI
                    // Often comes as "City, State, Country" or "Something, Country"
