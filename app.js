@@ -221,8 +221,14 @@ function displayResults(data) {
     
     if (data.astronauts && data.astronauts.length > 0) {
         data.astronauts.forEach(astronaut => {
-            const card = document.createElement('div');
+            // Create card as a clickable link
+            const wikiUrl = astronaut.wiki_url || `https://en.wikipedia.org/wiki/${encodeURIComponent(astronaut.name.replace(/ /g, '_'))}`;
+            const card = document.createElement('a');
             card.className = 'astronaut-card';
+            card.href = wikiUrl;
+            card.target = '_blank';
+            card.rel = 'noopener';
+            card.title = `Learn more about ${astronaut.name} on Wikipedia`;
             
             // Role-based styling
             const isCommander = astronaut.role && astronaut.role.toLowerCase().includes('commander');
@@ -232,9 +238,8 @@ function displayResults(data) {
             // Use placeholder (Space Devs images have auth issues)
             const photoHtml = `<div class="${placeholderClass}">${roleEmoji}</div>`;
             
-            // Name with Wikipedia link
-            const wikiUrl = astronaut.wiki_url || `https://en.wikipedia.org/wiki/${encodeURIComponent(astronaut.name.replace(/ /g, '_'))}`;
-            const nameHtml = `<a href="${wikiUrl}" target="_blank" rel="noopener" class="astronaut-name" title="Learn more about ${astronaut.name} on Wikipedia">${astronaut.name}<span class="astronaut-wiki-icon">🔗</span></a>`;
+            // Name (no longer a link, card is the link)
+            const nameHtml = `<div class="astronaut-name">${astronaut.name}</div>`;
             
             // Role
             const roleHtml = astronaut.role ? `<div class="astronaut-role">${astronaut.role}</div>` : '';

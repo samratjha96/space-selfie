@@ -458,11 +458,18 @@
             align-items: flex-start;
             gap: 10px;
             transition: all 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
         }
         
         .astronaut-card:hover {
-            border-color: var(--text-secondary);
+            border-color: var(--accent-green);
             background: #1a1a1a;
+        }
+        
+        .astronaut-card:hover .astronaut-name {
+            color: var(--accent-green);
         }
         
         .astronaut-photo {
@@ -502,25 +509,8 @@
             font-weight: 600;
             font-size: 0.8rem;
             color: var(--text-primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 4px;
             margin-bottom: 3px;
-        }
-        
-        .astronaut-name:hover {
-            color: var(--accent-green);
-        }
-        
-        .astronaut-wiki-icon {
-            font-size: 0.6rem;
-            opacity: 0.4;
-            transition: opacity 0.2s;
-        }
-        
-        .astronaut-name:hover .astronaut-wiki-icon {
-            opacity: 0.8;
+            transition: color 0.2s ease;
         }
         
         .astronaut-role {
