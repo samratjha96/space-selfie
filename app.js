@@ -907,21 +907,26 @@ function setDefaultPlaceholders() {
     eventNameField.value = 'Visit to Paris';
     locationField.value = 'Eiffel Tower, Paris, France';
     
-    // Geocode the default location
+    // Set Eiffel Tower coordinates immediately so form works even before geocode completes
+    latitudeField.value = '48.8584';
+    longitudeField.value = '2.2945';
+    
+    // Also show location confirmed status
+    const statusEl = document.querySelector('.location-status');
+    if (statusEl) {
+        statusEl.textContent = '✓ Location ready';
+        statusEl.className = 'location-status success';
+    }
+    
+    // Optionally try to get more precise coordinates in background
     geocodeAddress('Eiffel Tower, Paris, France').then(results => {
         if (results.length > 0) {
             const result = results[0];
             latitudeField.value = result.lat.toFixed(6);
             longitudeField.value = result.lon.toFixed(6);
-        } else {
-            // Fallback to Eiffel Tower coordinates
-            latitudeField.value = '48.8584';
-            longitudeField.value = '2.2945';
         }
     }).catch(() => {
-        // Fallback to Eiffel Tower coordinates
-        latitudeField.value = '48.8584';
-        longitudeField.value = '2.2945';
+        // Already have fallback coordinates set, so no action needed
     });
     
     // Mark fields as having placeholder values
