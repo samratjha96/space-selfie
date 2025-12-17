@@ -2,154 +2,126 @@
 
 **Discover when the International Space Station flew over your most special moments**
 
-Find out if the ISS passed over your wedding, birthday, first date, or any memorable location and time. Generate shareable certificates showing your cosmic connection to space exploration.
-
-![Space Selfie Screenshot](screenshot.png)
+Find out if the ISS passed over your wedding, birthday, first date, or any memorable location and time. Download shareable flight logs showing your cosmic connection to space exploration.
 
 ## Features
 
-- 🌍 **Location Search**: Enter any coordinates or use your current location
+- 🌍 **Smart Location Search**: Type any address with autocomplete (powered by OpenStreetMap)
 - 📅 **Historical Passes**: Find ISS passes for any date (within TLE accuracy)
-- 👨‍🚀 **Astronaut Info**: See who was aboard the ISS during the pass
-- 📜 **Shareable Certificates**: Generate beautiful certificate images
-- 🗺️ **Visual Map**: See the ISS ground track relative to your location
+- 👨‍🚀 **Historical Crew Data**: See who was aboard the ISS during the pass (via Space Devs API)
+- 🌎 **Earth Photos**: View NASA EPIC satellite imagery from that date
+- 🗺️ **Trajectory Visualization**: See the ISS ground track relative to your location
 - ⚡ **Real-time ISS Tracker**: Watch the ISS position update live
+- 📥 **Shareable Reports**: Download flight log images to share
 
 ## How It Works
 
 1. Enter your memorable event (wedding, birthday, etc.)
-2. Input the location coordinates
+2. Type the location — coordinates are auto-detected
 3. Select the date and time
-4. Click "Find My Space Selfie"
-5. Download and share your cosmic certificate!
+4. Click "Execute Search Protocol"
+5. Download your flight log and share your cosmic moment!
 
-## Tech Stack
+## Architecture
 
-- **Backend**: Python + Flask
-- **Orbital Calculations**: Skyfield + SGP4 (industry-standard satellite tracking)
-- **TLE Data**: Celestrak (real-time ISS orbital elements)
-- **Astronaut Data**: Open Notify API
-- **Frontend**: Vanilla HTML/CSS/JavaScript (no frameworks!)
-- **Certificate Generation**: Pillow (Python Imaging Library)
+The app is a single Flask backend that serves both the API and static frontend files:
+
+- **Backend** (`app.py`): Flask API handling orbital calculations, external API calls, and serving static files
+- **Frontend** (`index.html`, `app.js`): Vanilla HTML/CSS/JS with a brutalist "flight log" aesthetic
+
+### External APIs Used
+
+| API | Purpose |
+|-----|---------|
+| [Celestrak](https://celestrak.org/) | ISS Two-Line Element (TLE) orbital data |
+| [Space Devs](https://thespacedevs.com/) | Historical expedition and astronaut data |
+| [NASA EPIC](https://epic.gsfc.nasa.gov/) | Earth photos from DSCOVR satellite |
+| [Nominatim](https://nominatim.openstreetmap.org/) | Address geocoding (frontend) |
+
+### Orbital Calculations
+
+Uses **Skyfield** + **SGP4** (industry-standard satellite tracking) to propagate ISS position from TLE data.
 
 ## Quick Start
 
-### Option 1: Docker (Recommended) 🐳
-
-The easiest way to run Space Selfie:
+### Docker (Recommended) 🐳
 
 ```bash
-cd space-selfie
+# Using Docker Compose
+docker compose up -d
 
-# Build and run with Docker
-./docker-run.sh
-
-# Or manually:
+# Or build and run manually
 docker build -t space-selfie .
-docker run -d --name space-selfie -p 3000:80 space-selfie
+docker run -d --name space-selfie -p 3000:5050 space-selfie
 ```
 
-Then visit **http://localhost:3000**
+Visit **http://localhost:3000**
 
-To stop:
-```bash
-docker stop space-selfie
-docker rm space-selfie
-```
-
-### Option 2: Local Development
+### Local Development
 
 Prerequisites:
-- Python 3.10+ 
+- Python 3.12+ 
 - [uv](https://github.com/astral-sh/uv) (fast Python package manager)
 
 ```bash
-cd space-selfie
-
-# Install dependencies and run backend
+# Install dependencies and run
 ./run.sh
 
 # Or manually:
+uv sync
 uv run python app.py
 ```
 
-The backend runs on `http://localhost:5050`
-
-Then serve the frontend:
-```bash
-# In another terminal:
-python -m http.server 8080
-```
-
-Visit **http://localhost:8080**
+Visit **http://localhost:5050**
 
 ## API Endpoints
 
-### `GET /api/health`
-Health check endpoint
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/health` | GET | Health check |
+| `/api/iss/current` | GET | Current ISS position and crew |
+| `/api/spaceselfie/generate` | POST | Find ISS pass for a location/date |
+| `/api/spaceselfie/report-image` | POST | Generate shareable report image |
+| `/api/passes/find` | POST | Find all passes in a date range |
+| `/api/proxy/image` | GET | Proxy NASA EPIC images (CORS) |
 
-### `GET /api/iss/current`
-Get current ISS position and astronaut count
+### Example: Generate Space Selfie
 
-### `POST /api/spaceselfie/generate`
-Find ISS passes for a location and date
-
-```json
-{
-  "latitude": 40.7128,
-  "longitude": -74.0060,
-  "date": "2024-06-15T14:30:00",
-  "event_name": "My Wedding Day",
-  "location_name": "Central Park, NYC"
-}
+```bash
+curl -X POST http://localhost:5050/api/spaceselfie/generate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "latitude": 48.8584,
+    "longitude": 2.2945,
+    "date": "2024-06-15T14:30:00",
+    "event_name": "Visit to Paris",
+    "location_name": "Eiffel Tower, Paris"
+  }'
 ```
 
-### `POST /api/spaceselfie/certificate`
-Generate a shareable certificate image (returns base64 PNG)
+## Accuracy & Limitations
 
-### `POST /api/passes/find`
-Find all ISS passes over a location in a date range
+**How accurate is this?**
 
-## How Accurate Is This?
+The ISS tracking uses TLE data and SGP4 propagation — the same methods used by NASA and space agencies worldwide.
 
-The ISS tracking uses **Two-Line Element (TLE)** data and the **SGP4 propagation model** - the same methods used by NASA and space agencies worldwide. 
+- ✅ Most accurate for recent dates (within days/weeks)
+- ⚠️ Historical accuracy decreases over time (orbital maneuvers change the trajectory)
+- ⚠️ Pass accuracy is typically within a few km for recent dates
 
-**Accuracy notes:**
-- Current TLE data is most accurate for recent dates
-- For dates more than a few months in the past, the orbital elements may have changed
-- The ISS occasionally performs orbital maneuvers that aren't predictable
-- Pass accuracy is typically within a few km for recent dates
+**Orbital constraints:**
 
-## Limitations
-
-- The ISS orbits at 51.6° inclination, so it only passes over locations between 51.6°N and 51.6°S latitude
-- Historical accuracy decreases the further back in time you go
-- The app finds the *nearest* pass to your specified time, which might be hours before or after
-
-## Project Structure
-
-```
-space-selfie/
-├── app.py              # Flask backend with all API endpoints
-├── app.js              # Frontend JavaScript  
-├── index.html          # Main HTML page
-├── Dockerfile          # Docker container definition
-├── docker-compose.yml  # Docker Compose config
-├── docker-run.sh       # Convenience script to run with Docker
-├── nginx.conf          # Nginx configuration for Docker
-├── supervisord.conf    # Process manager config for Docker
-├── run.sh              # Local development run script
-├── test_api.py         # API test script
-├── pyproject.toml      # Python project config (uv)
-└── README.md           # You are here!
-```
+- The ISS orbits at 51.6° inclination
+- Only locations between 51.6°N and 51.6°S latitude can have overhead passes
+- The app finds the *nearest* pass to your specified time (may be hours away)
 
 ## Credits
 
 - **ISS TLE Data**: [Celestrak](https://celestrak.org/)
-- **Astronaut Data**: [Open Notify](http://open-notify.org/)
+- **Astronaut/Expedition Data**: [The Space Devs](https://thespacedevs.com/)
+- **Earth Photos**: [NASA EPIC](https://epic.gsfc.nasa.gov/)
 - **Orbital Calculations**: [Skyfield](https://rhodesmill.org/skyfield/) by Brandon Rhodes
-- **Inspiration**: The 1400+ APIs in the [public-apis](https://github.com/public-apis/public-apis) repository
+- **Geocoding**: [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/)
 
 ## License
 
