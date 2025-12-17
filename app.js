@@ -212,11 +212,11 @@ function displayResults(data) {
     const astronautTitle = document.querySelector('.astronauts-title');
     astronautList.innerHTML = '';
     
-    // Update title with expedition name if available
+    // Update title with more engaging hook
     if (data.expedition) {
-        astronautTitle.innerHTML = `👨‍🚀 ${data.expedition} Crew`;
+        astronautTitle.innerHTML = `👨‍🚀 ${data.expedition} Crew that were watching Earth on your special day`;
     } else {
-        astronautTitle.innerHTML = `👨‍🚀 Astronauts Aboard`;
+        astronautTitle.innerHTML = `👨‍🚀 Astronauts that were watching Earth on your special day`;
     }
     
     if (data.astronauts && data.astronauts.length > 0) {
@@ -1125,9 +1125,18 @@ function setupShareButtons(data) {
     
     // Twitter share button
     twitterBtn.onclick = () => {
+        // Create a compelling tweet text
+        const distance = data.pass_details.min_distance_km.toFixed(0);
+        const crewCount = data.astronauts?.length || 0;
+        const crewNames = data.astronauts?.slice(0, 2).map(a => a.name.split(' ').pop()).join(' & ');
+        const crewText = crewNames ? `with ${crewNames} ${crewCount > 2 ? `+${crewCount-2} others` : ''} aboard` : '';
+        
         const text = encodeURIComponent(
-            `🛸 The ISS flew ${data.pass_details.min_distance_km.toFixed(0)}km over "${data.event_name}" at ${data.location_name}! ` +
-            `${data.astronauts?.length || 0} astronauts were aboard. Find when the ISS was overhead at spaceselfie.app`
+            `I had a cosmic connection! 🛸✨\n\n` +
+            `The ISS was only ${distance}km overhead during my ${data.event_name}!\n` +
+            `${crewText ? `Astronauts ${crewText} were watching Earth right then.` : ''}\n\n` +
+            `Find your cosmic moment 👇\n` +
+            `spaceselfie.app`
         );
         window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
     };
