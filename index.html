@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛸 Space Selfie - When Did the ISS Fly Over Your Moment?</title>
+    <meta name="description" content="Discover when the International Space Station flew over your special moments - birthdays, weddings, first dates, and more.">
+    
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Space Selfie - Your Cosmic Connection">
+    <meta property="og:description" content="Find out when the ISS flew over your special moments">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #12122a;
+            --bg-card: #1a1a3a;
+            --accent-blue: #4a90d9;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-gold: #fbbf24;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --text-muted: #606080;
+            --border-color: #2a2a4a;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated star background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* ISS animation */
+        .iss-tracker {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 100;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .iss-icon {
+            font-size: 16px;
+            animation: orbit 4s linear infinite;
+        }
+        
+        @keyframes orbit {
+            0% { transform: translateX(-3px); }
+            50% { transform: translateX(3px); }
+            100% { transform: translateX(-3px); }
+        }
+        
+        .iss-coords {
+            color: var(--text-secondary);
+        }
+        
+        .iss-coords span {
+            color: var(--accent-blue);
+            font-family: 'Space Grotesk', monospace;
+        }
+        
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px 12px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 400px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+        
+        /* Form card */
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .form-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 14px;
+        }
+        
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+        }
+        
+        input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .preset-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        
+        .preset-btn {
+            padding: 5px 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .preset-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(74, 144, 217, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .submit-btn .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Results section */
+        .results {
+            display: none;
+        }
+        
+        .results.visible {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .result-card.success {
+            border-color: var(--success);
+            border-width: 2px;
+        }
+        
+        .result-card.error {
+            border-color: var(--error);
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        
+        .result-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .result-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+        
+        .result-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .pass-details {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 16px 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .detail-value {
+            font-family: 'Space Grotesk', monospace;
+            color: var(--accent-blue);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .astronauts-section {
+            margin-top: 16px;
+        }
+        
+        .astronauts-title {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .astronaut-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .astronaut-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .astronaut-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(74, 144, 217, 0.2);
+        }
+        
+        .astronaut-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            flex-shrink: 0;
+            background: var(--bg-card);
+        }
+        
+        .astronaut-photo-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(74, 144, 217, 0.3);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .astronaut-photo-placeholder.commander {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
+        }
+        
+        .astronaut-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .astronaut-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 2px;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .astronaut-name:hover {
+            color: var(--accent-blue);
+        }
+        
+        .astronaut-role {
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            margin-bottom: 2px;
+        }
+        
+        .astronaut-agency {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .astronaut-wiki-icon {
+            font-size: 0.65rem;
+            margin-left: 4px;
+            opacity: 0.7;
+        }
+        
+        .astronaut-note {
+            grid-column: 1 / -1;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+            padding: 8px;
+            background: rgba(74, 144, 217, 0.1);
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        /* Legacy badge style for fallback */
+        .astronaut-badge {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .cosmic-fact {
+            background: linear-gradient(135deg, rgba(74, 144, 217, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--accent-purple);
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 16px;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .cosmic-fact::before {
+            content: '✨ ';
+        }
+        
+        
+        /* Share section */
+        .share-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-family: inherit;
+        }
+        
+        .share-btn.download {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+        }
+        
+        .share-btn.twitter {
+            background: #1da1f2;
+            color: white;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .share-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+        
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+        
+        footer p {
+            margin-bottom: 4px;
+        }
+        
+        /* Earth Image section */
+        .earth-image-section {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .earth-image-title {
+            font-size: 1rem;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .earth-image-container {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 14px;
+            display: inline-block;
+            border: 1px solid var(--border-color);
+        }
+        
+        .earth-image {
+            max-width: 100%;
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(74, 144, 217, 0.3), 0 0 60px rgba(74, 144, 217, 0.1);
+            border: 2px solid var(--accent-blue);
+        }
+        
+        .earth-image-caption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+        
+        .earth-image-credit {
+            margin-top: 6px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        
+        /* Map visualization */
+        .map-container {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 16px 0;
+            text-align: center;
+        }
+        
+        .map-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .map-canvas {
+            width: 100%;
+            max-width: 500px;
+            height: 200px;
+            background: #0d1421;
+            border-radius: 8px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+        }
+        
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .legend-dot.location {
+            background: #10b981;
+        }
+        
+        .legend-dot.iss {
+            background: #fbbf24;
+        }
+        
+        .legend-zone {
+            width: 16px;
+            height: 10px;
+            background: rgba(74, 144, 217, 0.3);
+            border: 1px solid rgba(74, 144, 217, 0.5);
+            border-radius: 2px;
+        }
+        
+        /* Location detection button */
+        .detect-location {
+            padding: 8px 14px;
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            border-radius: 6px;
+            color: var(--accent-blue);
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .detect-location:hover {
+            background: rgba(74, 144, 217, 0.1);
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 26, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .loading-overlay.visible {
+            display: flex;
+        }
+        
+        .loading-iss {
+            font-size: 3rem;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .loading-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .loading-progress {
+            width: 160px;
+            height: 3px;
+            background: var(--bg-card);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            animation: loading 2s ease-in-out infinite;
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; margin-left: 0; }
+            50% { width: 100%; margin-left: 0; }
+            100% { width: 0%; margin-left: 100%; }
+        }
+        
+        /* Desktop enhancements */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 650px;
+                padding: 24px 20px;
+            }
+            
+            header {
+                margin-bottom: 28px;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .form-card {
+                padding: 28px;
+            }
+            
+            .form-title {
+                font-size: 1.25rem;
+            }
+            
+            .result-card {
+                padding: 28px;
+            }
+            
+            .result-icon {
+                font-size: 3rem;
+            }
+            
+            .result-title {
+                font-size: 1.5rem;
+            }
+            
+            .earth-image {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .map-canvas {
+                height: 250px;
+            }
+            
+            .astronaut-list {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+        
+        /* Small mobile optimizations */
+        @media (max-width: 400px) {
+            .iss-tracker {
+                top: 8px;
+                right: 8px;
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            
+            .iss-icon {
+                font-size: 14px;
+            }
+            
+            .preset-buttons {
+                gap: 4px;
+            }
+            
+            .preset-btn {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .row {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            
+            .astronaut-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+            
+            .share-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated star background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- ISS Tracker -->
+    <div class="iss-tracker" id="issTracker">
+        <span class="iss-icon">🛸</span>
+        <div class="iss-coords">
+            ISS: <span id="issLat">--</span>°, <span id="issLon">--</span>°
+        </div>
+    </div>
+    
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-iss">🛸</div>
+        <div class="loading-text">Calculating orbital trajectories...</div>
+        <div class="loading-progress">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">🛸 Space Selfie</h1>
+            <p class="tagline">Discover when the International Space Station flew over your most special moments</p>
+        </header>
+        
+        <div class="form-card">
+            <h2 class="form-title">📍 Find Your Cosmic Connection</h2>
+            
+            <form id="spaceSelfieForm">
+                <div class="form-group">
+                    <label for="eventName">What moment are you celebrating?</label>
+                    <input type="text" id="eventName" placeholder="My Wedding Day, First Date, Birth of my child..." required>
+                    <div class="preset-buttons">
+                        <button type="button" class="preset-btn" data-value="My Birthday">🎂 Birthday</button>
+                        <button type="button" class="preset-btn" data-value="Our Wedding Day">💒 Wedding</button>
+                        <button type="button" class="preset-btn" data-value="First Date">❤️ First Date</button>
+                        <button type="button" class="preset-btn" data-value="Graduation Day">🎓 Graduation</button>
+                        <button type="button" class="preset-btn" data-value="New Year's Eve">🎆 New Year</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="locationName">Where did it happen?</label>
+                    <input type="text" id="locationName" placeholder="Central Park, NYC / Eiffel Tower, Paris..." required>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label for="latitude">Latitude</label>
+                        <input type="number" id="latitude" step="any" placeholder="40.7128" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="longitude">Longitude</label>
+                        <input type="number" id="longitude" step="any" placeholder="-74.0060" required>
+                    </div>
+                </div>
+                
+                <button type="button" class="detect-location" id="detectLocation">
+                    📍 Use my current location
+                </button>
+                
+                <div class="form-group" style="margin-top: 14px;">
+                    <label for="eventDate">When did it happen?</label>
+                    <input type="datetime-local" id="eventDate" required>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">🔭 Find My Space Selfie</span>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results" id="results">
+            <div class="result-card success" id="resultCard">
+                <div class="result-header">
+                    <div class="result-icon" id="resultIcon">🛸</div>
+                    <h2 class="result-title" id="resultTitle">Cosmic Connection Found!</h2>
+                    <p class="result-subtitle" id="resultSubtitle"></p>
+                </div>
+                
+                <div class="pass-details" id="passDetails">
+                    <div class="detail-row">
+                        <span class="detail-label">🕐 ISS Pass Time</span>
+                        <span class="detail-value" id="passTime">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">📏 Closest Distance</span>
+                        <span class="detail-value" id="passDistance">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">⏱️ Pass Duration</span>
+                        <span class="detail-value" id="passDuration">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">🚀 ISS Altitude</span>
+                        <span class="detail-value" id="passAltitude">--</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">⏰ Time from your moment</span>
+                        <span class="detail-value" id="timeOffset">--</span>
+                    </div>
+                </div>
+                
+                <div class="astronauts-section" id="astronautsSection">
+                    <h3 class="astronauts-title">👨‍🚀 Astronauts Currently Aboard</h3>
+                    <div class="astronaut-list" id="astronautList"></div>
+                </div>
+                
+                <div class="cosmic-fact" id="cosmicFact"></div>
+                
+                <!-- Earth Image from NASA EPIC -->
+                <div class="earth-image-section" id="earthImageSection" style="display: none;">
+                    <h3 class="earth-image-title">🌍 Earth From Space On Your Day</h3>
+                    <div class="earth-image-container">
+                        <img class="earth-image" id="earthImage" alt="Earth from space">
+                        <p class="earth-image-caption" id="earthImageCaption"></p>
+                        <p class="earth-image-credit">Image: NASA EPIC Camera aboard DSCOVR satellite</p>
+                    </div>
+                </div>
+                
+                <!-- Map visualization -->
+                <div class="map-container">
+                    <h3 class="map-title">🗺️ ISS Pass Trajectory</h3>
+                    <canvas class="map-canvas" id="mapCanvas"></canvas>
+                    <div class="map-legend">
+                        <span class="legend-item"><span class="legend-dot location"></span> Your Location</span>
+                        <span class="legend-item"><span class="legend-dot iss"></span> ISS Position</span>
+                        <span class="legend-item"><span class="legend-zone"></span> ISS Orbit Zone (±51.6°)</span>
+                    </div>
+                </div>
+                
+                <!-- Share section -->
+                <div class="share-section" id="shareSection">
+                    <div class="share-buttons">
+                        <button class="share-btn download" id="downloadBtn">
+                            ⬇️ Download Report
+                        </button>
+                        <button class="share-btn twitter" id="twitterBtn">
+                            🐦 Share on Twitter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with 🚀 using data from NASA, Celestrak, and Open Notify</p>
+            <p>The ISS orbits at 51.6° inclination, visible from latitudes 51.6°N to 51.6°S</p>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
