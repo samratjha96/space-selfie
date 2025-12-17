@@ -432,65 +432,65 @@
         }
         
         .astronauts-title {
-            font-size: 1rem;
-            margin-bottom: 16px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
             font-family: 'Archivo', sans-serif;
             text-transform: uppercase;
-            font-weight: 800;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 8px;
+            color: var(--text-secondary);
         }
         
         .astronaut-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
         }
         
         .astronaut-card {
-            background: var(--bg-card);
+            background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: 0;
-            padding: 12px;
+            padding: 10px 12px;
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 10px;
             transition: all 0.2s ease;
-            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
         }
         
         .astronaut-card:hover {
-            border-color: var(--accent-blue);
-            box-shadow: 4px 4px 0px var(--accent-blue);
-            transform: translate(-2px, -2px);
+            border-color: var(--text-secondary);
+            background: #1a1a1a;
         }
         
         .astronaut-photo {
-            width: 48px;
-            height: 48px;
-            border-radius: 0; /* Square photos */
+            width: 36px;
+            height: 36px;
+            border-radius: 0;
             object-fit: cover;
             border: 1px solid var(--border-color);
             background: var(--bg-secondary);
+            flex-shrink: 0;
         }
         
         .astronaut-photo-placeholder {
-            width: 48px;
-            height: 48px;
+            width: 36px;
+            height: 36px;
             border-radius: 0;
-            background: var(--accent-blue);
+            background: var(--bg-card);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 16px;
             border: 1px solid var(--border-color);
-            color: white;
+            flex-shrink: 0;
         }
         
         .astronaut-photo-placeholder.commander {
-            background: var(--accent-gold);
-            color: black;
+            background: var(--bg-card);
+            border-color: var(--accent-gold);
         }
         
         .astronaut-info {
@@ -499,37 +499,50 @@
         }
         
         .astronaut-name {
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 600;
+            font-size: 0.8rem;
             color: var(--text-primary);
             text-decoration: none;
-            display: block;
-            margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 3px;
         }
         
         .astronaut-name:hover {
-            color: var(--accent-blue);
-            text-decoration: underline;
+            color: var(--accent-green);
+        }
+        
+        .astronaut-wiki-icon {
+            font-size: 0.6rem;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+        
+        .astronaut-name:hover .astronaut-wiki-icon {
+            opacity: 0.8;
         }
         
         .astronaut-role {
             color: var(--text-secondary);
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             text-transform: uppercase;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
         }
         
         .astronaut-agency {
-            background: var(--accent-blue);
-            color: white;
+            background: transparent;
+            color: var(--text-secondary);
             font-size: 0.6rem;
-            padding: 2px 6px;
+            padding: 2px 0;
             border-radius: 0;
-            display: inline-block;
-            font-weight: 700;
+            display: block;
+            font-weight: 400;
+            opacity: 0.7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         
         .astronaut-note {
