@@ -97,7 +97,7 @@ async function handleSubmit(e) {
             const results = await geocodeAddress(normalizedQuery);
             
             if (results.length === 0) {
-                statusEl.textContent = 'Could not find coordinates for this address. Please try a more specific address (e.g., "2600 Crystal Drive, Arlington, VA").';
+                statusEl.textContent = 'Could not find coordinates for this address. Please try a more specific address (e.g., "350 Fifth Avenue, New York, NY").';
                 statusEl.className = 'location-status error';
                 setButtonLoading(false);
                 return;
