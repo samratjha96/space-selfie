@@ -3,7 +3,8 @@ Space Selfie - Backend API
 Find when the ISS flew over your special locations and moments
 """
 
-from flask import Flask, request, jsonify, send_file
+import os
+from flask import Flask, request, jsonify, send_file, send_from_directory
 from flask_cors import CORS
 from datetime import datetime, timedelta, timezone
 from skyfield.api import load, EarthSatellite, wgs84
@@ -16,8 +17,23 @@ from PIL import Image, ImageDraw, ImageFont
 import pytz
 from dateutil import parser as date_parser
 
-app = Flask(__name__)
+# Get the directory where app.py is located
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(__name__, static_folder=APP_DIR)
 CORS(app)
+
+
+@app.route('/')
+def serve_index():
+    """Serve the main HTML page"""
+    return send_from_directory(APP_DIR, 'index.html')
+
+
+@app.route('/app.js')
+def serve_js():
+    """Serve the JavaScript file"""
+    return send_from_directory(APP_DIR, 'app.js')
 
 # Cache for TLE data
 tle_cache = {
@@ -695,7 +711,7 @@ def generate_report_image(data):
     y_pos = legend_y + 50
     
     # Footer
-    draw.text((width//2, height - 40), "spaceselfie.app • Your Cosmic Connection", font=tiny_font, fill='#606080', anchor='mt')
+    draw.text((width//2, height - 40), "spaceselfie.app • When Was the ISS Overhead?", font=tiny_font, fill='#606080', anchor='mt')
     
     return img
 
@@ -899,6 +915,42 @@ def generate_report_image_endpoint():
     except Exception as e:
         import traceback
         traceback.print_exc()
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/api/proxy/image', methods=['GET'])
+def proxy_image():
+    """Proxy external images to avoid CORS issues for html2canvas"""
+    url = request.args.get('url')
+    if not url:
+        return jsonify({"error": "Missing url parameter"}), 400
+    
+    # Only allow NASA EPIC images for security
+    allowed_domains = ['epic.gsfc.nasa.gov']
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    if parsed.netloc not in allowed_domains:
+        return jsonify({"error": "Domain not allowed"}), 403
+    
+    try:
+        response = requests.get(url, timeout=15, headers={
+            'User-Agent': 'SpaceSelfie/1.0 (https://spaceselfie.app)'
+        })
+        if response.status_code == 200:
+            # Return image with proper headers
+            from flask import Response
+            return Response(
+                response.content,
+                mimetype=response.headers.get('Content-Type', 'image/jpeg'),
+                headers={
+                    'Cache-Control': 'public, max-age=86400',
+                    'Access-Control-Allow-Origin': '*'
+                }
+            )
+        else:
+            return jsonify({"error": f"Failed to fetch image: {response.status_code}"}), response.status_code
+    except Exception as e:
+        print(f"Error proxying image: {e}")
         return jsonify({"error": str(e)}), 500
 
 
