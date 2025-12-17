@@ -96,19 +96,34 @@
             box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);
             font-weight: 700;
             text-transform: uppercase;
+            max-width: 300px;
         }
         
         .iss-icon {
-            font-size: 16px;
+            font-size: 24px;
         }
         
-        .iss-coords {
-            color: var(--text-primary);
+        .iss-info-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
         }
         
-        .iss-coords span {
+        .iss-label {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .iss-location {
             color: var(--accent-blue);
             font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
         }
         
         /* Main container */
@@ -896,8 +911,9 @@
     <!-- ISS Tracker -->
     <div class="iss-tracker" id="issTracker">
         <span class="iss-icon">🛸</span>
-        <div class="iss-coords">
-            POS: <span id="issLat">--</span>, <span id="issLon">--</span>
+        <div class="iss-info-container">
+            <div class="iss-label">ISS CURRENTLY OVER</div>
+            <div class="iss-location" id="issLocation">LOADING...</div>
         </div>
     </div>
     

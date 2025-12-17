@@ -45,7 +45,7 @@ function initStars() {
  */
 function initISSTracker() {
     updateISSPosition();
-    setInterval(updateISSPosition, 5000);
+    setInterval(updateISSPosition, 10000); // Check every 10s to be polite to geocoding API
 }
 
 async function updateISSPosition() {
@@ -53,8 +53,44 @@ async function updateISSPosition() {
         const response = await fetch(`${API_BASE}/iss/current`);
         if (response.ok) {
             const data = await response.json();
-            document.getElementById('issLat').textContent = data.position.latitude.toFixed(2);
-            document.getElementById('issLon').textContent = data.position.longitude.toFixed(2);
+            const lat = data.position.latitude;
+            const lon = data.position.longitude;
+            
+            // Get human readable location
+            const locationEl = document.getElementById('issLocation');
+            
+            // First show coords while fetching address
+            // locationEl.textContent = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+            
+            try {
+                // Determine if over ocean (simple approximation or check reverse geocode result)
+                const address = await reverseGeocode(lat, lon);
+                
+                // Nominatim returns the coords if no address found (often means ocean)
+                // Or if it returns a very generic "Reference" type name
+                const isCoordinates = /^-?\d+\.\d+, -?\d+\.\d+$/.test(address);
+                
+                if (isCoordinates) {
+                   // Calculate which ocean/region loosely based on coords if we want to be fancy
+                   // For now, "Over the Ocean" is good, or "International Waters"
+                   locationEl.textContent = "OVER THE OCEAN";
+                } else {
+                   // Shorten the address for the UI
+                   // Often comes as "City, State, Country" or "Something, Country"
+                   // We want the most specific part and the country
+                   const parts = address.split(', ');
+                   let shortAddress = address;
+                   
+                   if (parts.length > 2) {
+                       // Take first and last part (e.g. "Paris" and "France")
+                       shortAddress = `${parts[0]}, ${parts[parts.length - 1]}`;
+                   }
+                   
+                   locationEl.textContent = shortAddress.toUpperCase();
+                }
+            } catch (geoError) {
+                locationEl.textContent = `${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+            }
         }
     } catch (error) {
         console.log('Could not fetch ISS position:', error);
