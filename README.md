@@ -4,6 +4,8 @@
 
 Find out if the ISS passed over your wedding, birthday, first date, or any memorable location and time. Download shareable flight logs showing your cosmic connection to space exploration.
 
+🌐 **Live Demo**: [space-selfie.zasamrat.workers.dev](https://space-selfie.zasamrat.workers.dev)
+
 ## Features
 
 - 🌍 **Smart Location Search**: Type any address with autocomplete (powered by OpenStreetMap)
@@ -24,10 +26,24 @@ Find out if the ISS passed over your wedding, birthday, first date, or any memor
 
 ## Architecture
 
-The app is a single Flask backend that serves both the API and static frontend files:
+The app runs entirely on **Cloudflare Workers** — a single edge deployment serving both the API and frontend:
 
-- **Backend** (`app.py`): Flask API handling orbital calculations, external API calls, and serving static files
-- **Frontend** (`index.html`, `app.js`): Vanilla HTML/CSS/JS with a brutalist "flight log" aesthetic
+```
+workers/
+├── src/
+│   ├── index.ts           # Hono app entry point
+│   ├── routes/            # API route handlers
+│   ├── services/          # Business logic (TLE, orbital, astronauts, etc.)
+│   └── utils/             # Helpers (geo, date, cache)
+└── public/                # Frontend (HTML, JS)
+```
+
+### Key Technologies
+
+- **Runtime**: Cloudflare Workers (edge serverless)
+- **Framework**: [Hono](https://hono.dev/) (lightweight web framework)
+- **Orbital Calculations**: [satellite.js](https://github.com/shashwatak/satellite-js) (SGP4 propagation)
+- **Frontend**: Vanilla HTML/CSS/JS with a brutalist "flight log" aesthetic
 
 ### External APIs Used
 
@@ -38,41 +54,30 @@ The app is a single Flask backend that serves both the API and static frontend f
 | [NASA EPIC](https://epic.gsfc.nasa.gov/) | Earth photos from DSCOVR satellite |
 | [Nominatim](https://nominatim.openstreetmap.org/) | Address geocoding (frontend) |
 
-### Orbital Calculations
-
-Uses **Skyfield** + **SGP4** (industry-standard satellite tracking) to propagate ISS position from TLE data.
-
 ## Quick Start
 
-### Docker (Recommended) 🐳
+### Prerequisites
 
-```bash
-# Using Docker Compose
-docker compose up -d
-
-# Or build and run manually
-docker build -t space-selfie .
-docker run -d --name space-selfie -p 3000:5050 space-selfie
-```
-
-Visit **http://localhost:3000**
+- Node.js 18+
+- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/) (Cloudflare's CLI)
 
 ### Local Development
 
-Prerequisites:
-- Python 3.12+ 
-- [uv](https://github.com/astral-sh/uv) (fast Python package manager)
-
 ```bash
-# Install dependencies and run
-./run.sh
-
-# Or manually:
-uv sync
-uv run python app.py
+cd workers
+npm install
+npm run dev
 ```
 
-Visit **http://localhost:5050**
+Visit **http://localhost:8787**
+
+### Deploy to Cloudflare
+
+```bash
+cd workers
+npx wrangler login   # One-time authentication
+npm run deploy
+```
 
 ## API Endpoints
 
@@ -81,14 +86,13 @@ Visit **http://localhost:5050**
 | `/api/health` | GET | Health check |
 | `/api/iss/current` | GET | Current ISS position and crew |
 | `/api/spaceselfie/generate` | POST | Find ISS pass for a location/date |
-| `/api/spaceselfie/report-image` | POST | Generate shareable report image |
 | `/api/passes/find` | POST | Find all passes in a date range |
 | `/api/proxy/image` | GET | Proxy NASA EPIC images (CORS) |
 
 ### Example: Generate Space Selfie
 
 ```bash
-curl -X POST http://localhost:5050/api/spaceselfie/generate \
+curl -X POST https://space-selfie.zasamrat.workers.dev/api/spaceselfie/generate \
   -H "Content-Type: application/json" \
   -d '{
     "latitude": 48.8584,
@@ -120,7 +124,7 @@ The ISS tracking uses TLE data and SGP4 propagation — the same methods used by
 - **ISS TLE Data**: [Celestrak](https://celestrak.org/)
 - **Astronaut/Expedition Data**: [The Space Devs](https://thespacedevs.com/)
 - **Earth Photos**: [NASA EPIC](https://epic.gsfc.nasa.gov/)
-- **Orbital Calculations**: [Skyfield](https://rhodesmill.org/skyfield/) by Brandon Rhodes
+- **Orbital Calculations**: [satellite.js](https://github.com/shashwatak/satellite-js)
 - **Geocoding**: [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org/)
 
 ## License

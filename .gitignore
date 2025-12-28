@@ -1,37 +1,12 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Virtual environments
-.venv/
-venv/
-ENV/
-env/
-.ENV
-
-# uv
-.uv/
-uv.lock.bak
+# Wrangler
+.wrangler/
+.dev.vars
 
 # Environment variables
 .env
@@ -43,10 +18,6 @@ uv.lock.bak
 *.log
 logs/
 *.log.*
-
-# Docker
-.dockerignore.bak
-docker-compose.override.yml
 
 # OS files
 .DS_Store
@@ -77,20 +48,9 @@ Desktop.ini
 *.bak
 *.backup
 
+# TypeScript
+*.tsbuildinfo
+
 # Testing
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.hypothesis/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# pyenv - keep .python-version for project consistency
-# .python-version
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
+coverage/
+.nyc_output/

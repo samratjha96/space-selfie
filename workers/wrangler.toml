@@ -1,0 +1,25 @@
+# Cloudflare Workers configuration for Space Selfie
+name = "space-selfie"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve static assets from the public directory
+# This allows serving the frontend from the same worker
+[assets]
+directory = "./public"
+
+# Environment variables (optional)
+[vars]
+ENVIRONMENT = "production"
+
+# Development settings
+[dev]
+port = 8787
+local_protocol = "http"
+
+# Production deployment
+# Uncomment and configure for custom domain
+# [routes]
+# pattern = "spaceselfie.app/*"
+# zone_name = "spaceselfie.app"

@@ -1,10 +1,13 @@
 /**
  * Space Selfie - Frontend Application
  * Find when the ISS flew over your special moments
+ * 
+ * This version is configured for Cloudflare Workers deployment
+ * where the frontend and API are served from the same origin.
  */
 
-// Use relative path - works with nginx proxy or direct backend access
-const API_BASE = window.location.port === '5050' ? 'http://localhost:5050/api' : '/api';
+// API Base URL - Relative path since Workers serves everything
+const API_BASE = '/api';
 
 // State
 let currentResult = null;
@@ -203,7 +206,7 @@ async function handleSubmit(e) {
         }
     } catch (error) {
         console.error('Error:', error);
-        displayError('Could not connect to the server. Make sure the backend is running on port 5050.');
+        displayError('Could not connect to the server. Please check your internet connection.');
     } finally {
         showLoading(false);
         setButtonLoading(false);
